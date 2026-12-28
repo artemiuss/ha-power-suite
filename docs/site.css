@@ -1,0 +1,79 @@
+:root {
+  --ink:#102830; --line:#d9e1de; --accent:#c7fa70; --green:#00675d;
+  font: 17px/1.55 system-ui,sans-serif;
+  background:#f6f8f5;
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.1;letter-spacing:-.04em}
+.wrap {width:min(1152px,90%);margin:auto}
+a {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid #1ab6a7;outline-offset:4px}
+header,.hero {background:var(--ink);color:#f7faf6}
+nav,.brand,.top,label,.heading,.links,footer {display:flex;align-items:center;gap:1.3rem}
+nav {min-height:80px;border-bottom:1px solid #ffffff26;font-size:.9rem}
+nav a,.cta {text-decoration:none;font-weight:600}
+.brand {margin-right:auto;font-size:1.16rem;letter-spacing:-.04em;gap:.55rem}
+.hero {background:radial-gradient(ellipse at 86% 90%,#18443f,transparent 58%),var(--ink)}
+.intro {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding-block:clamp(50px,6vw,92px)}
+.tag,.top span {font: bold .78rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.hero .tag,.top span {color:var(--accent)}
+h1 {font-size:clamp(2.6rem,5vw,4.5rem);margin:.28em 0 .34em;line-height:1.04;text-wrap:balance}
+.intro p {font-size:1.1rem;color:#c6d9d6;max-width:47ch}
+.cta {display:inline-flex;gap:1.8rem;align-items:center;margin-top:1.8rem;background:var(--accent);color:var(--ink);padding:.7rem 1.25rem;border-radius:.65rem}
+.cta span {font-size:1.25rem}
+.demo {background:#ffffff06;border:1px solid #ffffff38;border-radius:1.5rem;padding:clamp(22px,3vw,44px);box-shadow:0 18px 54px #00121629;font-variant-numeric:tabular-nums}
+.top,label,.heading {justify-content:space-between}
+.top h2 {font-size:1.08rem;letter-spacing:-.015em}
+.top span {border:1px solid #c7fa7088;padding:.13rem .55rem;border-radius:2rem}
+output {display:block;font-size:clamp(2rem,3.65vw,3.3rem);font-weight:650;letter-spacing:-.045em;line-height:1.5}
+.battery {display:flex;gap:4px;height:48px;margin:.75rem 0 1.5rem}
+i {background:#ffffff1a;flex:1;border-radius:3px}
+.filled {background:var(--accent)}
+input {width:100%;margin:.45rem 0 1rem;cursor:pointer;accent-color:var(--accent)}
+small {display:block;color:#bdd3cf;font-size:.82rem}
+.catalog {padding-block:clamp(42px,5vw,82px)}
+.heading {margin-bottom:1.8rem;flex-wrap:wrap}
+h2 {font-size:clamp(2rem,3.5vw,2.85rem)}
+p {color:#445c61}
+.heading p {margin-top:.7rem}
+button {border-radius:2rem;background:white;color:var(--ink);border:1px solid #aabcd0;padding:.55rem 1rem;font:inherit;font-size:.9rem;cursor:pointer}
+button[aria-pressed=true] {background:var(--ink);color:white}
+button::before {content:'◐';padding-right:.5em}
+.projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+article {background:white;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;display:flex;flex-direction:column}
+.description {padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;flex:1;align-items:flex-start}
+h3 {font-size:clamp(1.55rem,2.5vw,2.1rem);margin:.35em 0}
+.description p {margin-bottom:1.3rem}
+.links {color:var(--green);margin-top:auto;font-weight:600;flex-wrap:wrap;gap:.5rem 1rem;font-size:.94rem}
+.preview {background:#e7f0ec;display:grid;place-items:center;padding:24px}
+.preview img {max-width:100%;height:auto;box-shadow:0 8px 22px #19343812;border-radius:10px}
+.kind0 {min-height:370px}
+.kind0.dark,.kind2 {background:#203f49}
+.kind1 {aspect-ratio:1.15}
+.kind1 img {max-height:100%}
+article:last-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+footer {border-top:1px solid var(--line);padding-block:2rem;flex-wrap:wrap;font-size:.9rem}
+footer a:first-child {margin-right:auto}
+@media(max-width:850px) {
+  .wrap {width:min(92%,620px)}
+  .intro,.projects,article:last-child {grid-template-columns:1fr;gap:1.4rem}
+  article:last-child {gap:0}
+  .intro p {max-width:none}
+  nav {gap:.85rem;min-height:66px}
+  .kind0 {min-height:0}
+  .demo {padding:1.4rem}
+}
+@media(max-width:520px) {
+  :root {font-size:15px}
+  nav {gap:.65rem;font-size:.85rem}
+  .brand {font-size:1rem;gap:.3rem}
+  .brand img {width:24px;height:24px}
+  .intro {padding-block:32px}
+  .battery {height:34px;gap:3px}
+  .preview {padding:14px}
+  .kind1 {aspect-ratio:auto}
+  .links {font-size:.9rem}
+}
