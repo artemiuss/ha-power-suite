@@ -22,6 +22,10 @@ Each project has its own installation guide, tests, releases and checksums. Inst
 | Wait for stable power before an update | [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates#readme) · [Release](https://github.com/artemiuss/ha-power-aware-updates/releases/latest) | A blueprint, an update entity and power and backup checks |
 | See battery status and outage alerts on my PC | [BatteryTray](https://github.com/artemiuss/ha-battery-tray#readme) · [Release](https://github.com/artemiuss/ha-battery-tray/releases/latest) | Windows, .NET Framework 4.8 and access to your Home Assistant server |
 
+### Adding another smart plug
+
+Already paired a plug with Home Assistant? Use the [optional CLI or Codex skill](https://github.com/artemiuss/ha-plug-monitoring/blob/main/docs/registration.md) to find its W and cumulative kWh sensors. Preview the change before adding it to your monitoring card or both Sankey dashboards. The tool backs up the dashboards and leaves device controls and schedules alone.
+
 ## What it looks like
 
 | Battery Forecast | Plug Monitoring |
