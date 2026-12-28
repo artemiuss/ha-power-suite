@@ -1,5 +1,4 @@
 'use strict';
-const ru = document.documentElement.lang === 'ru';
 const charge = document.querySelector('#charge');
 const load = document.querySelector('#load');
 const segments = document.querySelectorAll('.battery i');
@@ -8,10 +7,10 @@ function render() {
   const soc = charge.valueAsNumber;
   const watts = load.valueAsNumber;
   const minutes = Math.round(60 * 14400 * Math.max(0, soc - 10) / 100 / (watts * 1.07));
-  const time = Math.floor(minutes / 60) + (ru ? ' ч ' : ' h ') + minutes % 60 + (ru ? ' мин' : ' min');
+  const time = Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min';
   document.querySelector('#runtime').value = time;
   document.querySelector('#percent').textContent = soc + '%';
-  document.querySelector('#watts').textContent = watts + (ru ? ' Вт' : ' W');
+  document.querySelector('#watts').textContent = watts + ' W';
   segments.forEach((segment, i) => {
     segment.classList.toggle('filled', i < Math.round(soc * segments.length / 100));
   });

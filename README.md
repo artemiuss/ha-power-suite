@@ -1,20 +1,18 @@
 # HA Power Suite
 
-[English catalog](https://artemiuss.github.io/ha-power-suite/) · [Каталог на русском](https://artemiuss.github.io/ha-power-suite/ru/)
+[Project catalog](https://artemiuss.github.io/ha-power-suite/)
 
 Five independently released projects for Home Assistant. Each repository has its own installation guide, tests and release checksums.
 
-| Project | Назначение |
+| Project | Purpose |
 | --- | --- |
-| [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast) | Прогноз автономной работы и зарядки |
-| [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring) | Мощность и расход энергии по розеткам |
-| [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager) | Приоритеты нагрузок при отключении сети |
-| [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates) | Расписание обновлений с проверкой питания |
-| [BatteryTray](https://github.com/artemiuss/ha-battery-tray) | Индикатор заряда в Windows |
+| [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast) | Battery runtime and charge estimates |
+| [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring) | Live plug power and energy history |
+| [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager) | Load priorities during power cuts |
+| [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates) | Update schedules with grid checks |
+| [BatteryTray](https://github.com/artemiuss/ha-battery-tray) | Windows battery indicator |
 
 The calculator runs locally with sample readings and assumes a constant load. All screenshots use synthetic data. This independent community project has no affiliation with the Home Assistant project.
-
-Калькулятор работает в браузере и предполагает постоянную нагрузку. Все показания демонстрационные. Сайт не подключается к домашней сети.
 
 ## Development
 
@@ -26,4 +24,4 @@ npm ci --ignore-scripts
 node tests/site.cjs
 ```
 
-[MIT](LICENSE) · [Report a vulnerability privately / Сообщить об уязвимости](https://github.com/artemiuss/ha-power-suite/security/advisories/new)
+[MIT](LICENSE) · [Report a vulnerability privately](https://github.com/artemiuss/ha-power-suite/security/advisories/new)
