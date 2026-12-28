@@ -1,27 +1,65 @@
 # HA Power Suite
 
-[Project catalog](https://artemiuss.github.io/ha-power-suite/)
+**How long could your home run if the grid went down right now?**
 
-Five independently released projects for Home Assistant. Each repository has its own installation guide, tests and release checksums.
+I built these five open-source tools for Home Assistant to answer that question, find the appliances using the most power and decide what can wait until the grid returns.
 
-| Project | Purpose |
+[**Try the battery calculator**](https://artemiuss.github.io/ha-power-suite/) · [Choose a tool](#choose-a-tool) · [See the dashboards](#what-it-looks-like) · [Get started](#get-started)
+
+[![Battery Forecast demo with a 76% charge and a 720 W load](docs/assets/preview.png)](https://artemiuss.github.io/ha-power-suite/)
+
+The demo starts with a 14.4 kWh battery at 76% charge, a 10% reserve and a loss factor of 1.07. At 720 W you have about **12 h 20 min**. At 1,440 W that falls to **6 h 10 min**. Move the sliders to see how the estimate changes. The calculation assumes a steady load and no incoming power.
+
+## Choose a tool
+
+Each project has its own installation guide, tests, releases and checksums. Install just the parts you need.
+
+| I want to… | Project and setup | What I need |
+| --- | --- | --- |
+| Estimate remaining runtime and time to full charge | [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast#readme) · [Release](https://github.com/artemiuss/ha-battery-forecast/releases/latest) | A dashboard and inverter readings for charge, reserve, battery power, grid status and house load |
+| See live watts and weekly energy use by appliance | [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring#readme) · [Release](https://github.com/artemiuss/ha-plug-monitoring/releases/latest) | Whole-home power and smart plugs with W and cumulative kWh sensors |
+| Disconnect selected loads by priority during an outage | [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager#readme) · [Release](https://github.com/artemiuss/ha-grid-load-manager/releases/latest) | A Home Assistant automation blueprint, a controllable switch, helpers and grid sensors |
+| Wait for stable power before an update | [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates#readme) · [Release](https://github.com/artemiuss/ha-power-aware-updates/releases/latest) | A blueprint, an update entity and power and backup checks |
+| See battery status and outage alerts on my PC | [BatteryTray](https://github.com/artemiuss/ha-battery-tray#readme) · [Release](https://github.com/artemiuss/ha-battery-tray/releases/latest) | Windows, .NET Framework 4.8 and access to your Home Assistant server |
+
+## What it looks like
+
+| Battery Forecast | Plug Monitoring |
 | --- | --- |
-| [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast) | Battery runtime and charge estimates |
-| [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring) | Live plug power and energy history |
-| [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager) | Load priorities during power cuts |
-| [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates) | Update schedules with grid checks |
-| [BatteryTray](https://github.com/artemiuss/ha-battery-tray) | Windows battery indicator |
+| ![Backup time and charging estimate](docs/assets/battery-forecast-dark.png) | ![Breakdown by appliance](docs/assets/plug-monitoring-dark.png) |
 
-The calculator runs locally with sample readings and assumes a constant load. All screenshots use synthetic data. This independent community project has no affiliation with the Home Assistant project.
+| Grid Load Manager | Power-Aware Updates |
+| --- | --- |
+| ![Example outage controls](docs/assets/grid-load-manager.png) | ![Example update checks](docs/assets/power-aware-updates.png) |
 
-## Development
+**BatteryTray** shows grid status, charge and optional time estimates in the Windows notification area.
 
-Serve the static site with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. Keep both translations in sync. Run the browser checks with Node.js and Chromium.
+![Three examples of the tray indicator](docs/assets/battery-tray.png)
+
+All screenshots use sample readings. The public calculator runs in your browser without connecting to Home Assistant.
+
+## Get started
+
+1. **Start with visibility.** Install a dashboard card through Marketplace or HACS, or follow the manual steps in its repository. Confirm the sensor units and compare readings with the inverter or plug. Both card releases include a local setup page for YAML examples.
+2. **Decide what can wait.** For example, if Plug Monitoring shows a large load, try subtracting it from the house load in the calculator. Compare the new estimate with the time you need. The demo uses fixed battery parameters.
+3. **Test automation rules.** Import the relevant blueprint and use **Check only** before enabling actions. Each rule has its own settings. Automatic load restoration starts disabled. Update rules start in notification mode.
+4. **Add desktop alerts if useful.** Verify the Windows download against its release checksum. BatteryTray is unsigned. Keep your Home Assistant token private.
+
+The dashboard cards and Windows app read your Home Assistant sensors independently. Enabling a chart does not create any device controls or update schedules.
+
+## Development and support
+
+Report issues in the affected project's repository. Include the version, expected result and a minimal example with synthetic identifiers. Report vulnerabilities privately through that project's Security tab.
+
+This repository hosts the [catalog](https://artemiuss.github.io/ha-power-suite/) and its browser tests. To work on the site locally, run the following commands from the repository root.
 
 ```sh
 npm ci --ignore-scripts
 ./node_modules/.bin/playwright install --only-shell chromium
 node tests/site.cjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-[MIT](LICENSE) · [Report a vulnerability privately](https://github.com/artemiuss/ha-power-suite/security/advisories/new)
+[MIT license](LICENSE) · [Report a site vulnerability privately](https://github.com/artemiuss/ha-power-suite/security/advisories/new)
+
+Independent community project unaffiliated with the Home Assistant project.
