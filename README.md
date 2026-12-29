@@ -51,6 +51,12 @@ All screenshots use sample readings. The public calculator runs in your browser 
 
 The dashboard cards and Windows app read your Home Assistant sensors independently. Enabling a chart does not create any device controls or update schedules.
 
+## Installation checks
+
+[Verify downloaded files locally](docs/diagnostics.md) · [Clean installation tests](tests/README.md) · [Check the latest run](https://github.com/artemiuss/ha-power-suite/actions/workflows/install.yml)
+
+The offline checker compares your files with the release checksums. It needs no Home Assistant token. The test suite also starts a clean Home Assistant instance and exercises plug registration and rollback on sample dashboards.
+
 ## Development and support
 
 Report issues in the affected project's repository. Include the version, expected result and a minimal example with synthetic identifiers. Report vulnerabilities privately through that project's Security tab.
