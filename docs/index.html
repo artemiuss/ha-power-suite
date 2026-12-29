@@ -63,48 +63,164 @@
       <div class="links"><a href="https://github.com/artemiuss/ha-battery-forecast/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-battery-forecast/releases/latest">Latest release ↓</a></div>
     </div>
-    <a class="preview kind0" href="./assets/battery-forecast-light.png" aria-label="View screenshot · Battery Forecast"><img src="./assets/battery-forecast-light.png" alt="Battery Forecast · sample data" loading="lazy"></a>
+    <a class="preview kind0" href="./assets/battery-forecast-light.png" aria-label="View screenshot · Battery Forecast"><img src="./assets/battery-forecast-light.png" alt="Battery Forecast · sample data"></a>
   </article>
   <article id="plug-monitoring">
     <div class="description">
       <div class="tag">02 / Dashboard card</div>
       <h3>Plug Monitoring</h3>
       <p>Track power by plug and rank the top energy users over 24 hours and 7 days. Spot unusually high use and estimated standby power. Add paired devices with the <a href="https://github.com/artemiuss/ha-plug-monitoring/blob/main/docs/registration.md">CLI or Codex skill</a> after reviewing the proposed changes.</p>
+      <a class="try" href="#demo-plug" hidden>Try the demo <span aria-hidden="true">↓</span></a>
       <div class="links"><a href="https://github.com/artemiuss/ha-plug-monitoring/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-plug-monitoring/releases/latest">Latest release ↓</a></div>
     </div>
-    <a class="preview kind0" href="./assets/plug-monitoring-light.png" aria-label="View screenshot · Plug Monitoring"><img src="./assets/plug-monitoring-light.png" alt="Plug Monitoring · sample data" loading="lazy"></a>
+    <a class="preview kind0" href="./assets/plug-monitoring-light.png" aria-label="View screenshot · Plug Monitoring"><img src="./assets/plug-monitoring-light.png" alt="Plug Monitoring · sample data"></a>
   </article>
   <article id="grid-load-manager">
     <div class="description">
       <div class="tag">03 / Automation blueprint</div>
       <h3>Grid Load Manager</h3>
       <p>Choose a deadline and see which loads to turn off so the battery lasts until then. Optional blueprints shed loads by priority during a power cut. Automatic restart and switch-off are off by default.</p>
+      <a class="try" href="#demo-grid" hidden>Try the demo <span aria-hidden="true">↓</span></a>
       <div class="links"><a href="https://github.com/artemiuss/ha-grid-load-manager/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-grid-load-manager/releases/latest">Latest release ↓</a></div>
     </div>
-    <a class="preview kind1" href="./assets/grid-load-manager.png" aria-label="View screenshot · Grid Load Manager"><img src="./assets/grid-load-manager.png" alt="Grid Load Manager backup planning card · sample data" loading="lazy"></a>
+    <a class="preview kind1" href="./assets/grid-load-manager.png" aria-label="View screenshot · Grid Load Manager"><img src="./assets/grid-load-manager.png" alt="Grid Load Manager backup planning card · sample data"></a>
   </article>
   <article id="power-aware-updates">
     <div class="description">
       <div class="tag">04 / Automation blueprint</div>
       <h3>Power-Aware Updates</h3>
       <p>Schedule updates around stable grid power, backup status and device use. The default mode sends notifications only.</p>
+      <a class="try" href="#demo-updates" hidden>Try the demo <span aria-hidden="true">↓</span></a>
       <div class="links"><a href="https://github.com/artemiuss/ha-power-aware-updates/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-power-aware-updates/releases/latest">Latest release ↓</a></div>
     </div>
-    <a class="preview kind1" href="./assets/power-aware-updates.png" aria-label="View screenshot · Power-Aware Updates"><img src="./assets/power-aware-updates.png" alt="Power-Aware Updates · sample data" loading="lazy"></a>
+    <a class="preview kind1" href="./assets/power-aware-updates.png" aria-label="View screenshot · Power-Aware Updates"><img src="./assets/power-aware-updates.png" alt="Power-Aware Updates · sample data"></a>
   </article>
   <article id="battery-tray">
     <div class="description">
       <div class="tag">05 / Windows</div>
       <h3>BatteryTray</h3>
       <p>Keep battery charge in the Windows notification area. Get alerts when the grid goes down or returns. Verify the checksum before running the unsigned app.</p>
+      <a class="try" href="#demo-tray" hidden>Try the demo <span aria-hidden="true">↓</span></a>
       <div class="links"><a href="https://github.com/artemiuss/ha-battery-tray/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-battery-tray/releases/latest">Latest release ↓</a></div>
     </div>
-    <a class="preview kind2" href="./assets/battery-tray.png" aria-label="View screenshot · BatteryTray"><img src="./assets/battery-tray.png" alt="BatteryTray · sample data" loading="lazy"></a>
+    <a class="preview kind2" href="./assets/battery-tray.png" aria-label="View screenshot · BatteryTray"><img src="./assets/battery-tray.png" alt="BatteryTray · sample data"></a>
   </article>
+ </div>
+</section>
+<section class="wrap lab" id="demos" aria-labelledby="demos-title" hidden>
+ <div class="heading">
+  <div><h2 id="demos-title">Try before you install</h2>
+  <p>Simplified models with sample data. Nothing here connects to Home Assistant or controls a device.</p></div>
+ </div>
+ <div class="tabs" role="tablist" aria-label="Interactive demos">
+  <button type="button" role="tab" id="tab-plug" aria-controls="demo-plug" aria-selected="true">Plug Monitoring</button>
+  <button type="button" role="tab" id="tab-grid" aria-controls="demo-grid" aria-selected="false" tabindex="-1">Grid Load Manager</button>
+  <button type="button" role="tab" id="tab-updates" aria-controls="demo-updates" aria-selected="false" tabindex="-1">Power-Aware Updates</button>
+  <button type="button" role="tab" id="tab-tray" aria-controls="demo-tray" aria-selected="false" tabindex="-1">BatteryTray</button>
+ </div>
+
+ <div class="panel" role="tabpanel" id="demo-plug" aria-labelledby="tab-plug" tabindex="-1">
+  <div class="controls">
+   <h3>What is using the most?</h3>
+   <p>Switch between live power and energy totals, then change how much the office used.</p>
+   <fieldset>
+    <legend>Show</legend>
+    <div class="choices">
+     <label><input type="radio" name="plug-view" value="live">Live</label>
+     <label><input type="radio" name="plug-view" value="day" checked>24 hours</label>
+     <label><input type="radio" name="plug-view" value="week">7 days</label>
+    </div>
+   </fieldset>
+   <div id="plug-office-control">
+    <label for="plug-office">Office, last 24 hours <b id="plug-office-value">3.60 kWh</b></label>
+    <input type="range" id="plug-office" min="0.1" max="5" step="0.1" value="3.6">
+   </div>
+  </div>
+  <div class="result">
+   <div class="top"><h4 id="plug-title">Top energy users</h4><span>Demo</span></div>
+   <ul class="bars" id="plug-list"></ul>
+   <div class="note" role="status"><b id="plug-status"></b><p id="plug-detail"></p></div>
+  </div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="demo-grid" aria-labelledby="tab-grid" tabindex="-1" hidden>
+  <div class="controls">
+   <h3>Will it last until morning?</h3>
+   <p>It is 22:00 and the grid is down. Pick a deadline and see what to turn off first.</p>
+   <label for="grid-target">Run until <input type="time" id="grid-target" value="08:00"></label>
+   <label for="grid-charge">Battery charge <b id="grid-charge-value">76%</b></label>
+   <input type="range" id="grid-charge" min="0" max="100" value="76">
+   <fieldset>
+    <legend>Running now</legend>
+    <label class="check"><input type="checkbox" id="grid-heater" checked>Water heater <b>600 W</b></label>
+    <label class="check"><input type="checkbox" id="grid-workshop" checked>Workshop <b>300 W</b></label>
+    <label class="check"><input type="checkbox" id="grid-office" checked>Office <b>200 W</b></label>
+   </fieldset>
+  </div>
+  <div class="result">
+   <div class="top"><h4 id="grid-deadline"></h4><span>Demo</span></div>
+   <dl class="metrics">
+    <div><dt>Budget</dt><dd id="grid-budget"></dd></div>
+    <div><dt>House</dt><dd id="grid-house"></dd></div>
+    <div><dt>Backup</dt><dd id="grid-backup"></dd></div>
+   </dl>
+   <div class="note" role="status"><b id="grid-status"></b><p id="grid-detail"></p></div>
+   <table id="grid-plan">
+    <thead><tr><th scope="col">Turn off in order</th><th scope="col">Load</th><th scope="col">Total gain</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <small>14.4 kWh · 10% reserve · 1.07 loss factor · 300 W always on</small>
+  </div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="demo-updates" aria-labelledby="tab-updates" tabindex="-1" hidden>
+  <div class="controls">
+   <h3>Can the update go ahead?</h3>
+   <p>Change the conditions at the scheduled time and see what holds the update back.</p>
+   <label for="updates-grid">Grid and inverter on for <b id="updates-grid-value">45 min</b></label>
+   <input type="range" id="updates-grid" min="0" max="120" step="5" value="45">
+   <label for="updates-charge">Battery charge <b id="updates-charge-value">76%</b></label>
+   <input type="range" id="updates-charge" min="0" max="100" value="76">
+   <label for="updates-backup">Last backup <b id="updates-backup-value">3 h ago</b></label>
+   <input type="range" id="updates-backup" min="1" max="23" step="2" value="3">
+   <label class="check"><input type="checkbox" id="updates-busy">Appliance on this plug is running</label>
+   <label class="check"><input type="checkbox" id="updates-install">Allow automatic installation</label>
+  </div>
+  <div class="result">
+   <div class="top"><h4>Update checks</h4><span>Demo</span></div>
+   <ul class="checks" id="updates-list"></ul>
+   <div class="note" role="status"><b id="updates-status"></b><p id="updates-detail"></p></div>
+  </div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="demo-tray" aria-labelledby="tab-tray" tabindex="-1" hidden>
+  <div class="controls">
+   <h3>Know when the grid drops</h3>
+   <p>Cut the grid or drain the battery to see the tray icon and alerts change.</p>
+   <fieldset>
+    <legend>Grid</legend>
+    <div class="choices">
+     <label><input type="radio" name="tray-grid" value="on" checked>On</label>
+     <label><input type="radio" name="tray-grid" value="off">Off</label>
+     <label><input type="radio" name="tray-grid" value="missing">No reading</label>
+    </div>
+   </fieldset>
+   <label for="tray-charge">Battery charge <b id="tray-charge-value">76%</b></label>
+   <input type="range" id="tray-charge" min="0" max="100" value="76">
+  </div>
+  <div class="result">
+   <div class="top"><h4>Notification area</h4><span>Demo</span></div>
+   <div class="tray">
+    <div class="tray-icon" id="tray-icon" data-grid="on" aria-hidden="true">76</div>
+    <div><b id="tray-line1"></b><p id="tray-line2"></p></div>
+   </div>
+   <div class="note" role="status"><b id="tray-alert">No alerts yet</b><p id="tray-detail">The first reading sets the baseline silently.</p></div>
+   <small>720 W steady load · 20% low battery threshold</small>
+  </div>
  </div>
 </section>
 </main>

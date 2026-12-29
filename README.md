@@ -10,6 +10,19 @@ I built these five open-source tools for Home Assistant to answer that question,
 
 The demo starts with a 14.4 kWh battery at 76% charge, a 10% reserve and a loss factor of 1.07. At 720 W you have about **12 h 20 min**. At 1,440 W that falls to **6 h 10 min**. Move the sliders to see how the estimate changes. The calculation assumes a steady load and no incoming power.
 
+### Try the other four tools
+
+The [catalog](https://artemiuss.github.io/ha-power-suite/#demos) also has a small demo for each of the other tools.
+
+| Demo | What you can try |
+| --- | --- |
+| [Plug Monitoring](https://artemiuss.github.io/ha-power-suite/#demo-plug) | Switch between live power, 24 hours and 7 days. Change the office reading to see the ranking and the high-use warning respond |
+| [Grid Load Manager](https://artemiuss.github.io/ha-power-suite/#demo-grid) | Set a deadline, charge and running loads to see the power budget and what to turn off first |
+| [Power-Aware Updates](https://artemiuss.github.io/ha-power-suite/#demo-updates) | Change grid stability, charge, backup age and appliance use to see which checks block an update |
+| [BatteryTray](https://artemiuss.github.io/ha-power-suite/#demo-tray) | Cut the grid, drain the battery or drop the reading to see the icon and alerts change |
+
+The demos are simplified models with sample data. They run in your browser, never connect to Home Assistant and cannot control a device.
+
 ## Choose a tool
 
 Each project has its own installation guide, tests, releases and checksums. Install just the parts you need.
@@ -40,7 +53,7 @@ Already paired a plug with Home Assistant? Use the [optional CLI or Codex skill]
 
 ![Three examples of the tray indicator](docs/assets/battery-tray.png)
 
-All screenshots use sample readings. The public calculator runs in your browser without connecting to Home Assistant.
+All screenshots use sample readings. The public calculator and demos run in your browser without connecting to Home Assistant.
 
 ## Get started
 
