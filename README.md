@@ -16,9 +16,9 @@ Each project has its own installation guide, tests, releases and checksums. Inst
 
 | I want to… | Project and setup | What I need |
 | --- | --- | --- |
-| Estimate remaining runtime and time to full charge | [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast#readme) · [Release](https://github.com/artemiuss/ha-battery-forecast/releases/latest) | A dashboard and inverter readings for charge, reserve, battery power, grid status and house load |
-| See live watts and weekly energy use by appliance | [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring#readme) · [Release](https://github.com/artemiuss/ha-plug-monitoring/releases/latest) | Whole-home power and smart plugs with W and cumulative kWh sensors |
-| Disconnect selected loads by priority during an outage | [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager#readme) · [Release](https://github.com/artemiuss/ha-grid-load-manager/releases/latest) | A Home Assistant automation blueprint, a controllable switch, helpers and grid sensors |
+| Estimate remaining runtime and time to full charge, compare ±20% load and track forecast accuracy | [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast#readme) · [Release](https://github.com/artemiuss/ha-battery-forecast/releases/latest) | A dashboard and inverter readings for charge, reserve, battery power, grid status and house load |
+| See live watts by appliance, the top energy users, unusually high use and estimated standby power | [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring#readme) · [Release](https://github.com/artemiuss/ha-plug-monitoring/releases/latest) | Whole-home power and smart plugs with W and cumulative kWh sensors |
+| See which loads to turn off so the battery lasts until a chosen time, or disconnect selected loads by priority during an outage | [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager#readme) · [Release](https://github.com/artemiuss/ha-grid-load-manager/releases/latest) | A dashboard card with a time-only helper and plug meters. For automation, a blueprint, a controllable switch, helpers and grid sensors |
 | Wait for stable power before an update | [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates#readme) · [Release](https://github.com/artemiuss/ha-power-aware-updates/releases/latest) | A blueprint, an update entity and power and backup checks |
 | See battery status and outage alerts on my PC | [BatteryTray](https://github.com/artemiuss/ha-battery-tray#readme) · [Release](https://github.com/artemiuss/ha-battery-tray/releases/latest) | Windows, .NET Framework 4.8 and access to your Home Assistant server |
 
@@ -34,7 +34,7 @@ Already paired a plug with Home Assistant? Use the [optional CLI or Codex skill]
 
 | Grid Load Manager | Power-Aware Updates |
 | --- | --- |
-| ![Example outage controls](docs/assets/grid-load-manager.png) | ![Example update checks](docs/assets/power-aware-updates.png) |
+| ![Backup planning card with a deadline and suggested loads to turn off](docs/assets/grid-load-manager.png) | ![Example update checks](docs/assets/power-aware-updates.png) |
 
 **BatteryTray** shows grid status, charge and optional time estimates in the Windows notification area.
 
@@ -46,7 +46,7 @@ All screenshots use sample readings. The public calculator runs in your browser 
 
 1. **Start with visibility.** Install a dashboard card through Marketplace or HACS, or follow the manual steps in its repository. Confirm the sensor units and compare readings with the inverter or plug. Both card releases include a local setup page for YAML examples.
 2. **Decide what can wait.** For example, if Plug Monitoring shows a large load, try subtracting it from the house load in the calculator. Compare the new estimate with the time you need. The demo uses fixed battery parameters.
-3. **Test automation rules.** Import the relevant blueprint and use **Check only** before enabling actions. Each rule has its own settings. Automatic load restoration starts disabled. Update rules start in notification mode.
+3. **Test automation rules.** Import the relevant blueprint and use **Check only** before enabling actions. Each rule has its own settings. Automatic load restoration starts disabled. The one-shot autonomy rule only previews until you permit a switch-off. Update rules start in notification mode.
 4. **Add desktop alerts if useful.** Verify the Windows download against its release checksum. BatteryTray is unsigned. Keep your Home Assistant token private.
 
 The dashboard cards and Windows app read your Home Assistant sensors independently. Enabling a chart does not create any device controls or update schedules.

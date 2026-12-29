@@ -5,6 +5,7 @@
 The Linux jobs download release assets and check the pinned digest of each checksum manifest before verifying the files. Each job creates a fresh configuration in a temporary directory and starts Home Assistant on a random loopback port. The job uses synthetic devices, a disposable local account and the packaged CLI.
 
 - Install both blueprint automations in **Check only** mode and load the battery package.
+- Install the one-shot autonomy blueprint with switch-off permission left at its default. Request a check and confirm that it only creates a notification and sends no switch command.
 - Register both frontend modules and verify the served bytes.
 - Render the released Windows example sensor selection through the template API.
 - Test one monitoring card, a pair of static Sankey dashboards and a Shelly discovery template. Reject a stale preview, apply once, repeat without changes, restore the original dashboards and compare their full contents.

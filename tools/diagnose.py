@@ -23,7 +23,12 @@ PROJECTS = {
         "ha-register-plug.zip",
     ),
     "ha-battery-tray": ("BatteryTray.exe", "settings.example.ini"),
-    "ha-grid-load-manager": ("grid_load.yaml", "card.yaml"),
+    "ha-grid-load-manager": (
+        "grid_load.yaml",
+        "card.yaml",
+        "autonomy-card.yaml",
+        "autonomy.yaml",
+    ),
     "ha-power-aware-updates": ("power_updates.yaml", "card.yaml"),
 }
 

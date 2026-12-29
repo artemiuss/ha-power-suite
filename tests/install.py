@@ -15,17 +15,26 @@ from zipfile import ZipFile
 from aiohttp import ClientSession
 from homeassistant import bootstrap, config, loader
 from homeassistant.auth.const import GROUP_ID_ADMIN
-from homeassistant.core import HomeAssistant
+from homeassistant.const import EVENT_CALL_SERVICE
+from homeassistant.core import Context, HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.util.yaml import load_yaml
 
 RELEASES = Path(sys.argv[1]).resolve()
 PLUG = RELEASES / "ha-plug-monitoring"
 FORECAST = RELEASES / "ha-battery-forecast"
+CHECK_ONLY = {
+    "check_only": True,
+    "grid": "binary_sensor.inverter_grid",
+    "connection": "binary_sensor.connected",
+    "voltage": "sensor.voltage",
+}
+REQUEST = "input_boolean.autonomy_request"
 BLUEPRINTS = {
     "grid_load.yaml": (
         "ha-grid-load-manager",
         {
+            **CHECK_ONLY,
             "load": "switch.test_load",
             "pending": "input_boolean.pending",
             "enabled": "input_boolean.enabled",
@@ -34,10 +43,27 @@ BLUEPRINTS = {
     "power_updates.yaml": (
         "ha-power-aware-updates",
         {
+            **CHECK_ONLY,
             "upgrade": "update.example",
             "backup_time": "sensor.last_backup",
             "manager": "sensor.manager",
             "battery": "sensor.inverter_battery",
+        },
+    ),
+    # Live switch-off permission is left at its default (off), so this only previews.
+    "autonomy.yaml": (
+        "ha-grid-load-manager",
+        {
+            "target": "input_datetime.grid_autonomy_target",
+            "battery": "sensor.inverter_battery",
+            "reserve": "number.inverter_battery_shutdown_soc",
+            "house": "sensor.inverter_load_power",
+            "capacity": 14400,
+            "grid": "binary_sensor.inverter_grid",
+            "connection": "binary_sensor.connected",
+            "load": "switch.desk_outlet",
+            "meter": "sensor.desk_power",
+            "request": REQUEST,
         },
     ),
 }
@@ -62,13 +88,7 @@ def prepare(root, port):
                 "alias": filename[:-5],
                 "use_blueprint": {
                     "path": "artemiuss/" + filename,
-                    "input": {
-                        "check_only": True,
-                        "grid": "binary_sensor.inverter_grid",
-                        "connection": "binary_sensor.connected",
-                        "voltage": "sensor.voltage",
-                        **inputs,
-                    },
+                    "input": inputs,
                 },
             }
         )
@@ -268,13 +288,31 @@ async def test(hass, root, origin):
     for entity in (
         "automation.grid_load",
         "automation.power_updates",
+        "automation.autonomy",
         "automation.record_grid_transitions",
     ):
         assert hass.states.is_state(entity, "on"), entity
-    print("PASS loaded both check-only automations and battery package")
+    print("PASS loaded check-only and preview automations and battery package")
     user = await hass.auth.async_create_system_user(
         "Fixture", group_ids=[GROUP_ID_ADMIN], local_only=True
     )
+    calls = []
+
+    @callback
+    def record(event):
+        data = event.data
+        calls.append((data["domain"], data["service"], data.get("service_data", {})))
+
+    hass.states.async_set(REQUEST, "off")
+    await hass.async_block_till_done()
+    unsubscribe = hass.bus.async_listen(EVENT_CALL_SERVICE, record)
+    hass.states.async_set(REQUEST, "on", context=Context(user_id=user.id))
+    await hass.async_block_till_done()
+    unsubscribe()
+    assert [call[:2] for call in calls] == [("persistent_notification", "create")], calls
+    assert "No switch command sent" in calls[0][2]["message"], calls
+    assert hass.states.is_state("switch.desk_outlet", "on")
+    print("PASS autonomy request previews without a switch command")
     refresh = await hass.auth.async_create_refresh_token(user)
     token = hass.auth.async_create_access_token(refresh)
     async with (

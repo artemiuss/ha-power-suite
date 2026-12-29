@@ -27,7 +27,7 @@ The check reads the checksum list and known release filenames only. It runs offl
 | --- | --- |
 | Battery Forecast | Confirm the grid indicator uses on/off, charge and reserve use percent, load is positive W and battery power is negative during charging. Use the editor to review detected sensors. |
 | Plug Monitoring | Run [the CLI inventory](https://github.com/artemiuss/ha-plug-monitoring/blob/main/docs/registration.md) without apply flags. Check the power and cumulative energy channels. Report counts only. |
-| Grid Load Manager | Enable **Check only** and run the actions. Inspect the notification for missing inputs. Leave restoration disabled during setup. |
+| Grid Load Manager | Enable **Check only** and run the actions. Inspect the notification for missing inputs. Leave restoration disabled during setup. For the one-shot autonomy rule, keep switch-off permission disabled and use **Run actions** to see the eligibility report. |
 | Power-Aware Updates | Use **Check only**, review the notification and confirm the selected time, power and backup conditions. |
 | BatteryTray | Run **Test connection** in settings. Verify that charge and grid status match Home Assistant. Keep the profile and token private. |
 
