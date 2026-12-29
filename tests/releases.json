@@ -1,7 +1,7 @@
 {
   "ha-battery-forecast": {
-    "version": "v0.6.1",
-    "sha256sums": "fccb0f64d64e70508cbccdd2097bd8d75c9ff206e91aeaf798d4c649239d2326"
+    "version": "v0.7.0",
+    "sha256sums": "775a16d58889d36be22c9f82973098d13abd6883713bb92906e1f35fd41c1a38"
   },
   "ha-plug-monitoring": {
     "version": "v0.7.1",
