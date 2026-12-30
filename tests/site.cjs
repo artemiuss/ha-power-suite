@@ -190,7 +190,7 @@ async function checkRestored(page) {
       assert.match(await page.locator('#runtime').innerText(), /^6 .+ 10 /);
       for (const theme of ['dark','light']) {
         await page.locator('.heading button').click();
-        assert.equal(await page.locator('.kind0 img[src$="-' + theme + '.png"]').count(), 2);
+        assert.equal(await page.locator('.kind0 img[src$="-' + theme + '.png"]').count(), 3);
         await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
       }
       await checkDemos(page);
