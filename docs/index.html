@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://artemiuss.github.io/ha-power-suite/">
 <meta property="og:title" content="HA Power Suite · How long will your battery last?">
-<meta property="og:description" content="Try the battery calculator and explore five open-source tools for Home Assistant.">
+<meta property="og:description" content="Try the battery calculator and explore six open-source tools for Home Assistant.">
 <meta property="og:image" content="https://artemiuss.github.io/ha-power-suite/assets/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Battery Forecast demo showing 12 hours and 20 minutes at 76% charge and 720 W.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Five independent tools for Home Assistant. Estimate battery runtime, track consumption and decide what stays on during a power cut.">
+<meta name="description" content="Six independent tools for Home Assistant. Estimate battery runtime, track consumption and decide what stays on during a power cut.">
 <link rel="stylesheet" href="./site.css">
 <link rel="icon" href="./power.svg">
 <script defer src="./site.js"></script>
@@ -33,8 +33,8 @@
   <div>
    <div class="tag">Home Assistant &nbsp; / &nbsp; Open source</div>
    <h1>How long will your battery last?</h1>
-   <p>Five independent tools for Home Assistant. Estimate battery runtime, track consumption and decide what stays on during a power cut.</p>
-   <a class="cta" href="#projects">Explore all five tools <span>↓</span></a>
+   <p>Six independent tools for Home Assistant. Estimate battery runtime, track consumption and decide what stays on during a power cut.</p>
+   <a class="cta" href="#projects">Explore all six tools <span>↓</span></a>
   </div>
   <div class="demo">
    <div class="top"><h2>Backup time</h2><span>Demo</span></div>
@@ -60,6 +60,7 @@
       <div class="tag">01 / Dashboard card</div>
       <h3>Battery Forecast</h3>
       <p>Estimate backup time and time to full charge. Compare loads, check forecast accuracy and review a week of grid outages with the charge change during each one.</p>
+      <p>With the Yasno Outages integration, the card compares the battery with the <a href="https://github.com/artemiuss/ha-battery-forecast/blob/main/docs/schedule.md">scheduled return of power</a> and shows the next planned outage. An optional blueprint can <a href="https://github.com/artemiuss/ha-battery-forecast/blob/main/docs/notification.md">notify you</a> if the battery should fall short. A schedule is not a guarantee and is not used during emergency shutdowns.</p>
       <div class="links"><a href="https://github.com/artemiuss/ha-battery-forecast/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-battery-forecast/releases/latest">Latest release ↓</a></div>
     </div>
@@ -103,11 +104,22 @@
       <div class="tag">05 / Windows</div>
       <h3>BatteryTray</h3>
       <p>Keep battery charge in the Windows notification area. Get alerts when the grid goes down or returns. Verify the checksum before running the unsigned app.</p>
+      <p>Set a target time to see how much load to cut. During a planned outage, the advice can aim for the <a href="https://github.com/artemiuss/ha-battery-tray/blob/main/README.md#outage-schedule">scheduled return</a> from Yasno Outages instead. A schedule is not a guarantee and is not used during emergency shutdowns.</p>
       <a class="try" href="#demo-tray" hidden>Try the demo <span aria-hidden="true">↓</span></a>
       <div class="links"><a href="https://github.com/artemiuss/ha-battery-tray/blob/main/README.md">Setup guide ↗</a>
       <a href="https://github.com/artemiuss/ha-battery-tray/releases/latest">Latest release ↓</a></div>
     </div>
     <a class="preview kind2" href="./assets/battery-tray.png" aria-label="View screenshot · BatteryTray"><img src="./assets/battery-tray.png" alt="BatteryTray · sample data"></a>
+  </article>
+  <article id="powercom-ups-beeper">
+    <div class="description">
+      <div class="tag">06 / Windows script and dashboard card</div>
+      <h3>Powercom UPS Beeper</h3>
+      <p>Read a Powercom USB UPS read-only on Windows and publish charge, load, voltages and power source to Home Assistant. The card says when readings are frozen or the UPS cannot be read, and optional outage alerts ignore lost connections.</p>
+      <div class="links"><a href="https://github.com/artemiuss/powercom-ups-beeper/blob/main/docs/home-assistant.md">Setup guide ↗</a>
+      <a href="https://github.com/artemiuss/powercom-ups-beeper/releases/latest">Latest release ↓</a></div>
+    </div>
+    <a class="preview kind1" href="./assets/powercom-ups.png" aria-label="View screenshot · Powercom UPS Beeper"><img src="./assets/powercom-ups.png" alt="Powercom UPS card · sample data"></a>
   </article>
  </div>
 </section>

@@ -175,8 +175,8 @@ async function checkRestored(page) {
       await page.setViewportSize({width,height:840});
       await page.goto(base + 'index.html');
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-      assert.equal(await page.locator('article').count(), 5);
-      assert.equal(await page.locator('.links a').count(), 10);
+      assert.equal(await page.locator('article').count(), 6);
+      assert.equal(await page.locator('.links a').count(), 12);
       assert.equal(await page.locator('#runtime').innerText(), '12 h 20 min');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.evaluate(() => Promise.all([...document.images].map(img => {img.loading = 'eager'; return img.decode();})));
@@ -204,7 +204,7 @@ async function checkRestored(page) {
     await plain.goto(base + 'index.html');
     assert.equal(await plain.locator('#demos').isVisible(), false);
     assert.equal(await plain.locator('.try:visible').count(), 0);
-    assert.equal(await plain.locator('article:visible').count(), 5);
+    assert.equal(await plain.locator('article:visible').count(), 6);
     assert.deepEqual(errors, []);
     console.log('Catalog and demos passed at four widths');
   } finally { await browser.close(); }

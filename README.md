@@ -2,7 +2,7 @@
 
 **How long could your home run if the grid went down right now?**
 
-I built these five open-source tools for Home Assistant to answer that question, find the appliances using the most power and decide what can wait until the grid returns.
+I built these six open-source tools for Home Assistant to answer that question, find the appliances using the most power and decide what can wait until the grid returns.
 
 [**Try the battery calculator**](https://artemiuss.github.io/ha-power-suite/) · [Choose a tool](#choose-a-tool) · [See the dashboards](#what-it-looks-like) · [Get started](#get-started)
 
@@ -10,9 +10,9 @@ I built these five open-source tools for Home Assistant to answer that question,
 
 The demo starts with a 14.4 kWh battery at 76% charge, a 10% reserve and a loss factor of 1.07. At 720 W you have about **12 h 20 min**. At 1,440 W that falls to **6 h 10 min**. Move the sliders to see how the estimate changes. The calculation assumes a steady load and no incoming power.
 
-### Try the other four tools
+### Try four more tools
 
-The [catalog](https://artemiuss.github.io/ha-power-suite/#demos) also has a small demo for each of the other tools.
+The [catalog](https://artemiuss.github.io/ha-power-suite/#demos) also has small demos for these four tools.
 
 | Demo | What you can try |
 | --- | --- |
@@ -29,11 +29,14 @@ Each project has its own installation guide, tests, releases and checksums. Inst
 
 | I want to… | Project and setup | What I need |
 | --- | --- | --- |
-| Estimate remaining runtime and time to full charge, compare ±20% load, track forecast accuracy and review seven days of outages | [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast#readme) · [Release](https://github.com/artemiuss/ha-battery-forecast/releases/latest) | A dashboard and inverter readings for charge, reserve, battery power, grid status and house load |
+| Estimate remaining runtime and time to full charge, compare ±20% load, track forecast accuracy and review seven days of outages. Optionally compare the battery with the scheduled return of power, see the next planned outage and get a notification if the battery should fall short | [Battery Forecast](https://github.com/artemiuss/ha-battery-forecast#readme) · [Release](https://github.com/artemiuss/ha-battery-forecast/releases/latest) | A dashboard and inverter readings for charge, reserve, battery power, grid status and house load. The [outage schedule](https://github.com/artemiuss/ha-battery-forecast/blob/main/docs/schedule.md) needs the Yasno Outages integration |
 | See live watts by appliance, the top energy users, unusually high use and estimated standby power | [Plug Monitoring](https://github.com/artemiuss/ha-plug-monitoring#readme) · [Release](https://github.com/artemiuss/ha-plug-monitoring/releases/latest) | Whole-home power and smart plugs with W and cumulative kWh sensors |
 | See which loads to turn off so the battery lasts until a chosen time, or disconnect selected loads by priority during an outage | [Grid Load Manager](https://github.com/artemiuss/ha-grid-load-manager#readme) · [Release](https://github.com/artemiuss/ha-grid-load-manager/releases/latest) | A dashboard card with a time-only helper and plug meters. For automation, a blueprint, a controllable switch, helpers and grid sensors |
 | Wait for stable power before an update | [Power-Aware Updates](https://github.com/artemiuss/ha-power-aware-updates#readme) · [Release](https://github.com/artemiuss/ha-power-aware-updates/releases/latest) | A blueprint, an update entity and power and backup checks |
-| See battery status and outage alerts on my PC | [BatteryTray](https://github.com/artemiuss/ha-battery-tray#readme) · [Release](https://github.com/artemiuss/ha-battery-tray/releases/latest) | Windows, .NET Framework 4.8 and access to your Home Assistant server |
+| See battery status and outage alerts on my PC, and how much load to cut to last until a set time or the scheduled return of power | [BatteryTray](https://github.com/artemiuss/ha-battery-tray#readme) · [Release](https://github.com/artemiuss/ha-battery-tray/releases/latest) | Windows, .NET Framework 4.8 and access to your Home Assistant server. The [outage schedule](https://github.com/artemiuss/ha-battery-tray/blob/main/README.md#outage-schedule) needs the Yasno Outages integration |
+| See UPS charge, load, voltages and power source, and know when readings stop | [Powercom UPS Beeper](https://github.com/artemiuss/powercom-ups-beeper#readme) · [Release](https://github.com/artemiuss/powercom-ups-beeper/releases/latest) | A Powercom USB UPS (0D9F:0004) on a Windows PC and a Home Assistant token |
+
+An outage schedule is not a guarantee. Power may return earlier, later or not at all as planned. The schedule is not used during emergency shutdowns.
 
 ### Adding another smart plug
 
@@ -68,7 +71,7 @@ The dashboard cards and Windows app read your Home Assistant sensors independent
 
 [Verify downloaded files locally](docs/diagnostics.md) · [Clean installation tests](tests/README.md) · [Check the latest run](https://github.com/artemiuss/ha-power-suite/actions/workflows/install.yml)
 
-The offline checker compares your files with the release checksums. It needs no Home Assistant token. The test suite also starts a clean Home Assistant instance and exercises plug registration and rollback on sample dashboards.
+The offline checker compares your files with the release checksums. It needs no Home Assistant token. The test suite also starts a clean Home Assistant instance and exercises plug registration and rollback on sample dashboards. These checks do not cover Powercom UPS Beeper, which has its own tests and release checksum.
 
 ## Development and support
 
