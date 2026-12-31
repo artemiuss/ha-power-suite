@@ -1,7 +1,7 @@
 {
   "ha-battery-forecast": {
-    "version": "v0.14.0",
-    "sha256sums": "31b7f06df7d3557f883aa34b9ca5dadfa7beb124b94bfce50a19e06c100f55d5"
+    "version": "v0.16.0",
+    "sha256sums": "601e8c6038cf274c40e4a0d46cf7e56f9a05c78eeae4274259f24cedeb631ad3"
   },
   "ha-plug-monitoring": {
     "version": "v0.9.0",
@@ -12,11 +12,11 @@
     "sha256sums": "403fbc9488f1c9d81062e56c49e4e9f8930ace6060ab80287f831b4495c67464"
   },
   "ha-grid-load-manager": {
-    "version": "v0.7.0",
-    "sha256sums": "4803cb3e8c4b2e1d0193442f5f8f52840025a5a02519164f52ca88d497f23f09"
+    "version": "v0.8.0",
+    "sha256sums": "64e3acc88ca8d6ec8a3bf6328816ea380c601994737e6db3f16b1838a5b84e2c"
   },
   "ha-power-aware-updates": {
-    "version": "v0.6.0",
-    "sha256sums": "d833d538dcfdc0c17569e7c2ba8cb5df16c34880f8e0c22e1d44610e28b780bc"
+    "version": "v0.7.0",
+    "sha256sums": "d3d5257bcef997b73141d3dd5f320181f7d574418e68d673635e012c2e626e55"
   }
 }
