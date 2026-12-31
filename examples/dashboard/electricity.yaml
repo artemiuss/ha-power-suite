@@ -1,0 +1,568 @@
+# Power dashboard for Home Assistant. All names and entity IDs are examples.
+# Replace them with your own before use. See README.md in this folder.
+views:
+  # ---------------------------------------------------------------------------
+  # Now: how long will the battery last, and what is using power?
+  # ---------------------------------------------------------------------------
+  - title: Now
+    path: now
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:ha-battery-forecast
+            grid: binary_sensor.inverter_grid
+            soc: sensor.inverter_battery
+            reserve: number.inverter_battery_shutdown_soc
+            power: sensor.inverter_battery_power        # Negative while charging
+            load: sensor.inverter_load_power
+            capacity_wh: 14400                          # Your full battery capacity
+            loss: 1.07
+            minutes: 15
+            # Optional. Adds buttons that switch the averaging window.
+            window_entity: input_select.inverter_runtime_avg_window
+            # Optional. Needs the Yasno Outages integration.
+            outage_schedule: sensor.outage_schedule_electricity
+            # The Outages tab has the full history.
+            show_outages: false
+
+      - type: grid
+        cards:
+          # Battery autonomy from Grid Load Manager. List your loads in the order
+          # you would turn them off. The card only advises. It switches nothing.
+          # Keep the empty Markdown card at the end. It stays hidden.
+          - type: vertical-stack
+            cards:
+              - type: entities
+                title: Battery autonomy
+                show_header_toggle: false
+                entities:
+                  - entity: input_datetime.grid_autonomy_target
+                    name: Run until
+                    icon: mdi:clock-end
+                  - type: custom:hui-markdown-card
+                    text_only: true
+                    content: |-
+                      {%- set target = 'input_datetime.grid_autonomy_target' -%}
+                      {%- set battery = 'sensor.inverter_battery' -%}
+                      {%- set reserve = 'number.inverter_battery_shutdown_soc' -%}
+                      {%- set house = 'sensor.inverter_load_power' -%}
+                      {%- set average = '' -%}
+                      {%- set capacity_wh = 14400 -%}
+                      {%- set losses = 1.07 -%}
+                      {%- set loads = [
+                        {'name': 'Boiler', 'power': 'sensor.plug_boiler_power'},
+                        {'name': 'Washer', 'power': 'sensor.plug_washer_power'},
+                        {'name': 'Workshop', 'power': 'sensor.plug_workshop_power'},
+                        {'name': 'TV', 'power': 'sensor.plug_tv_power'},
+                        {'name': 'Office', 'power': 'sensor.plug_office_power'}
+                      ] -%}
+                      {%- macro duration(minutes) -%}
+                        {{- '%dh %02dm' | format(minutes // 60, minutes % 60) if minutes > 0 else 'under 1 min' -}}
+                      {%- endmacro -%}
+                      {%- set clock = states(target) -%}
+                      {%- set stamp = as_timestamp(now()) -%}
+                      {%- set soc = states(battery) | float(-1) -%}
+                      {%- set cutoff = states(reserve) | float(-1) -%}
+                      {%- set live = states(house) | float(-1) -%}
+                      {%- set usual = average or house -%}
+                      {%- set watts = states(usual) | float(-1) -%}
+                      {%- if not clock | regex_match('^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$') -%}
+                        Choose a time using a time-only helper.
+                      {%- elif not (is_number(capacity_wh) and 0 < capacity_wh <= 1000000
+                            and is_number(losses) and 1 <= losses <= 2) -%}
+                        Check capacity and the loss multiplier.
+                      {%- elif not (battery != reserve and 0 <= soc <= 100 and 0 <= cutoff < 100
+                            and state_attr(battery, 'unit_of_measurement') == '%'
+                            and state_attr(reserve, 'unit_of_measurement') == '%'
+                            and 0 <= stamp - as_timestamp(states[battery].last_reported, 0) < 300
+                            and (not reserve.startswith('sensor.')
+                                 or 0 <= stamp - as_timestamp(states[reserve].last_reported, 0) < 300)) -%}
+                        Check battery and reserve percentages. Sensor reports must be under 5 minutes old.
+                      {%- elif not (0 <= live <= 1000000 and state_attr(house, 'unit_of_measurement') == 'W'
+                            and 0 <= stamp - as_timestamp(states[house].last_reported, 0) < 300
+                            and 0 <= watts <= 1000000 and state_attr(usual, 'unit_of_measurement') == 'W'
+                            and 0 <= stamp - as_timestamp(states[usual].last_reported, 0) < 300) -%}
+                        Check house load{{ ' and its average' if average else '' }} in watts. Reports must be under 5 minutes old.
+                      {%- else -%}
+                        {%- set today = today_at(clock) -%}
+                        {%- set tomorrow = as_timestamp(today) <= stamp -%}
+                        {%- set end = today + timedelta(days=1 if tomorrow else 0) -%}
+                        {%- set seconds = as_timestamp(end) - stamp -%}
+                        {%- if as_timestamp(end.replace(fold=0)) != as_timestamp(end.replace(fold=1)) or seconds <= 0 -%}
+                          Choose a time outside the daylight saving clock change.
+                        {%- elif soc <= cutoff -%}
+                          **0 W available** · Battery at or below reserve. No backup time above reserve.
+                        {%- else -%}
+                          {%- set energy = capacity_wh * (soc - cutoff) / 100 / losses -%}
+                          {%- set budget = (energy * 3600 / seconds) | int -%}
+                          {%- set gap = (watts - budget) | round(0, 'ceil') | int -%}
+                          **{{ clock[:5] }} {{ 'tomorrow' if tomorrow else 'today' }}** · {{ duration((seconds / 60) | int) }} to go
+
+                      Stay under **{{ budget }} W** on average. {{ 'Average now' if average else 'Now' }} {{ '%g' | format(watts | round(1)) }} W.
+
+                      {% if budget < 50 -%}
+                            **Below the 50 W estimate floor.** This target cannot be verified.
+                          {%- elif gap <= 0 -%}
+                            **On track**
+                          {%- else -%}
+                            {%- set plan = namespace(total=0, active=[], rows=[], skipped=0) -%}
+                            {%- set meters = loads | map(attribute='power') | list -%}
+                            {%- set switches = loads | selectattr('switch', 'defined') | map(attribute='switch') | list -%}
+                            {%- for item in loads -%}
+                              {%- set reading = states(item.power) | float(-1) -%}
+                              {%- if (item.switch is not defined or is_state(item.switch, 'on')) and 0 < reading <= live
+                                    and state_attr(item.power, 'unit_of_measurement') == 'W'
+                                    and 0 <= stamp - as_timestamp(states[item.power].last_reported, 0) < 300
+                                    and (item.switch is not defined or 0 <= stamp - as_timestamp(states[item.switch].last_reported, 0) < 300) -%}
+                                {%- set plan.active = plan.active + [(item.name, reading)] -%}
+                                {%- set plan.total = plan.total + reading -%}
+                              {%- elif (item.switch is defined and not is_state(item.switch, 'off')) or (item.switch is not defined and reading != 0) -%}
+                                {%- set plan.skipped = plan.skipped + 1 -%}
+                              {%- endif -%}
+                            {%- endfor -%}
+                            **Reduce by at least {{ gap }} W**
+
+                      {% if plan.total > live or house in meters or meters | unique | list | count != meters | count
+                                  or switches | unique | list | count != switches | count -%}
+                              Check for duplicate meters, overlapping loads or inconsistent readings.
+                            {%- else -%}
+                              {%- set plan.total = 0 -%}
+                              {%- for name, reading in plan.active if watts - plan.total > budget -%}
+                                {%- set plan.total = plan.total + reading -%}
+                                {%- set plan.rows = plan.rows + [loop.index ~ '. ' ~ name ~ ' · ' ~ ('%g' | format(reading | round(1))) ~ ' W'] -%}
+                              {%- endfor -%}
+                      {% if plan.rows -%}
+                      Turn off in this order:
+
+                      {{ plan.rows | join('\n') }}
+
+                      {% endif -%}
+                              {%- if watts - plan.total > budget -%}
+                                Still need to save {{ (watts - plan.total - budget) | round(0, 'ceil') | int }} W.
+                              {%- endif -%}
+                      {%- if plan.skipped %} Skipped {{ plan.skipped }} unverified load(s).{% endif -%}
+                            {%- endif -%}
+                          {%- endif %}
+                        {%- endif -%}
+                      {%- endif -%}
+              - type: markdown
+                show_empty: false
+                content: "{{ '' }}"
+
+          # Power flow, only on wide screens.
+          - type: custom:power-flow-card-plus
+            entities:
+              battery:
+                entity: sensor.inverter_battery_power
+                state_of_charge: sensor.inverter_battery
+              grid:
+                entity: sensor.grid_power
+              solar:                                    # Remove without solar
+                entity: sensor.solar_power
+                display_zero_state: true
+              home:
+                entity: sensor.inverter_load_power
+                override_state: true
+            clickable_entities: true
+            display_zero_lines: true
+            use_new_flow_rate_model: true
+            w_decimals: 0
+            kw_decimals: 1
+            watt_threshold: 1000
+            max_expected_power: 2000
+            visibility:
+              - condition: screen
+                media_query: "(min-width: 1024px)"
+
+      - type: grid
+        cards:
+          - type: custom:ha-plug-monitoring
+            total: sensor.inverter_load_power
+            total_energy: sensor.inverter_total_load_consumption
+            show_graph: false
+            show_insights: false
+            plugs:
+              - name: Kitchen
+                power: sensor.plug_kitchen_power
+                energy: sensor.plug_kitchen_energy
+              - name: Fridge
+                power: sensor.plug_fridge_power
+                energy: sensor.plug_fridge_energy
+              - name: Office
+                power: sensor.plug_office_power
+                energy: sensor.plug_office_energy
+              - name: TV
+                power: sensor.plug_tv_power
+                energy: sensor.plug_tv_energy
+              - name: Washer
+                power: sensor.plug_washer_power
+                energy: sensor.plug_washer_energy
+              - name: Boiler
+                power: sensor.plug_boiler_power
+                energy: sensor.plug_boiler_energy
+              - name: Workshop
+                power: sensor.plug_workshop_power
+                energy: sensor.plug_workshop_energy
+              - name: Network
+                power: sensor.plug_network_power
+                energy: sensor.plug_network_energy
+
+  # ---------------------------------------------------------------------------
+  # Outages: when was the grid off, and is it a good time to update?
+  # ---------------------------------------------------------------------------
+  - title: Outages
+    path: outages
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:ha-grid-outages
+            grid: binary_sensor.inverter_grid
+            soc: sensor.inverter_battery
+            # Optional. Adds the longest outages on record.
+            grid_frequency: sensor.inverter_grid_frequency
+            min_outage_minutes: 10
+            grid_options:
+              columns: full
+
+      - type: grid
+        cards:
+          # Update readiness from Power-Aware Updates. The card only reads sensors.
+          - type: markdown
+            title: Updates
+            content: |-
+              {%- set grid = 'binary_sensor.inverter_grid' -%}
+              {%- set connection = 'binary_sensor.inverter_connection' -%}
+              {%- set voltage = 'sensor.inverter_grid_l1_voltage' -%}
+              {%- set battery = 'sensor.inverter_battery' -%}
+              {%- set manager = 'sensor.backup_backup_manager_state' -%}
+              {%- set backup = 'sensor.backup_last_successful_automatic_backup' -%}
+              {%- set t = as_timestamp(now()) -%}
+              {%- set on = namespace(wait=[]) -%}
+              {%- if not is_state(grid, 'on') -%}
+                {%- set on.wait = on.wait + ['grid power'] -%}
+              {%- else -%}
+                {%- if t - as_timestamp(states[grid].last_changed) < 1800 -%}
+                  {%- set on.wait = on.wait + ['30 minutes of stable grid power'] -%}
+                {%- endif -%}
+                {%- if not (190 < states(voltage) | float(-1) < 260 and 0 <= t - as_timestamp(states[voltage].last_reported, 0) < 120) -%}
+                  {%- set on.wait = on.wait + ['a fresh voltage reading of 190–260 V'] -%}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if not is_state(connection, 'on') -%}
+                {%- set on.wait = on.wait + ['the inverter link'] -%}
+              {%- elif t - as_timestamp(states[connection].last_changed) < 1800 -%}
+                {%- set on.wait = on.wait + ['30 minutes of stable inverter link'] -%}
+              {%- endif -%}
+              {%- if not 50 < states(battery) | float(-1) <= 100 -%}
+                {%- set on.wait = on.wait + ['charge above 50%'] -%}
+              {%- endif -%}
+              {%- if not is_state(manager, 'idle') -%}
+                {%- set on.wait = on.wait + ['an idle backup manager'] -%}
+              {%- endif -%}
+              {%- if not 0 <= t - as_timestamp(states(backup), 0) < 43200 -%}
+                {%- set on.wait = on.wait + ['an automatic backup from the last 12 hours'] -%}
+              {%- endif -%}
+              {%- if on.wait -%}
+                **Waiting for** {{ on.wait | join(', ') }}
+              {%- else -%}
+                **Power and backup are ready**
+              {%- endif %}
+
+              <small>Scheduled updates run only when a power cut is unlikely to interrupt them and a recent backup exists. Otherwise they wait for their next check.</small>
+
+  # ---------------------------------------------------------------------------
+  # Usage: where did the energy go? The date picker drives both charts.
+  # ---------------------------------------------------------------------------
+  - title: Usage
+    path: usage
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: energy-date-selection
+            collection_key: energy_plug_usage           # Same key on all three cards
+            disable_compare: true
+            grid_options:
+              columns: full
+
+      - type: grid
+        cards:
+          - type: custom:sankey-chart
+            title: Energy by plug
+            energy_date_selection: true
+            energy_collection_key: energy_plug_usage
+            layout: horizontal
+            height: 460
+            show_names: true
+            show_states: true
+            show_units: true
+            show_icons: false
+            min_box_size: 13
+            min_box_distance: 10
+            box_thickness: 11
+            connection_margin: 3
+            round: 3
+            unit_prefix: k
+            sort_by: state
+            sort_dir: desc
+            ignore_missing_entities: true
+            grid_options:
+              columns: full
+            nodes:
+              - id: sensor.inverter_total_load_consumption
+                section: 0
+                name: Home
+                color: "#4e91b8"
+                children_sum:
+                  should_be: equal_or_less
+                  reconcile_to: max
+              - id: sensor.plug_kitchen_energy
+                section: 1
+                name: Kitchen
+                color: "#ee6666"
+              - id: sensor.plug_fridge_energy
+                section: 1
+                name: Fridge
+                color: "#73c0de"
+              - id: sensor.plug_office_energy
+                section: 1
+                name: Office
+                color: "#5470c6"
+              - id: sensor.plug_tv_energy
+                section: 1
+                name: TV
+                color: "#32c9c9"
+              - id: sensor.plug_washer_energy
+                section: 1
+                name: Washer
+                color: "#b488e1"
+              - id: sensor.plug_boiler_energy
+                section: 1
+                name: Boiler
+                color: "#fac858"
+              - id: sensor.plug_workshop_energy
+                section: 1
+                name: Workshop
+                color: "#fc8452"
+              - id: sensor.plug_network_energy
+                section: 1
+                name: Network
+                color: "#8bc97a"
+              # Everything without its own plug
+              - id: plug_energy_other_loads
+                section: 1
+                type: remaining_parent_state
+                name: Other loads
+                unit_of_measurement: kWh
+                color: "#8b949e"
+                tap_action:
+                  action: none
+            # One link from the home meter to every node above
+            links:
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_kitchen_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_fridge_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_office_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_tv_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_washer_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_boiler_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_workshop_energy
+              - source: sensor.inverter_total_load_consumption
+                target: sensor.plug_network_energy
+              - source: sensor.inverter_total_load_consumption
+                target: plug_energy_other_loads
+
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:energy-custom-graph-card
+            title: Power and battery
+            collection_key: energy_plug_usage
+            timespan:
+              mode: energy
+            tooltip_precision: 0
+            aggregation:
+              energy_picker:
+                day: 5minute
+                week: hour
+              fallback: hour
+            y_axes:
+              - id: left
+                unit: W
+              - id: right
+                min: 0
+                max: 100
+                show_grid: false
+                unit: "%"
+            series:
+              - statistic_id: sensor.grid_power
+                name: Grid
+                stat_type: mean
+                chart_type: line
+                smooth: false
+                color: "#8b5cf6"
+              - statistic_id: sensor.inverter_battery_power
+                name: Battery
+                stat_type: mean
+                chart_type: line
+                smooth: false
+                color: "#0ea5e9"
+              - statistic_id: sensor.inverter_load_power
+                name: Home
+                stat_type: mean
+                chart_type: line
+                smooth: false
+                color: "#f59e0b"
+              - statistic_id: sensor.inverter_battery
+                name: Battery charge
+                stat_type: mean
+                chart_type: line
+                smooth: false
+                y_axis: right
+                color: "#2563eb"
+                line_width: 2.5
+            grid_options:
+              columns: full
+              rows: 8
+
+  # ---------------------------------------------------------------------------
+  # Plugs: switch a plug, or choose which plugs turn off when the grid fails.
+  # ---------------------------------------------------------------------------
+  - title: Plugs
+    path: plugs
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: markdown
+            content: >-
+              **Cut in outage** lets the Grid Load Manager rule turn the plug off
+              when the grid fails. It cuts real power.
+            grid_options:
+              columns: full
+
+      - type: grid
+        column_span: 3
+        cards:
+          # A plug and its outage rule, side by side
+          - type: tile
+            entity: switch.plug_kitchen
+            name: Kitchen
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_kitchen
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.plug_office
+            name: Office
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_office
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.plug_tv
+            name: TV
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_tv
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.plug_boiler
+            name: Boiler
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_boiler
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.plug_washer
+            name: Washer
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_washer
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.plug_workshop
+            name: Workshop
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: input_boolean.grid_rule_workshop
+            name: Cut in outage
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+
+          # These must keep power, so they have no outage rule and ask before switching.
+          - type: heading
+            heading: Always on
+          - type: tile
+            entity: switch.plug_fridge
+            name: Fridge
+            icon_tap_action:
+              action: toggle
+              confirmation:
+                text: Switch Fridge?
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: switch.plug_network
+            name: Network
+            icon_tap_action:
+              action: toggle
+              confirmation:
+                text: Switch Network?
+            grid_options:
+              columns: 12

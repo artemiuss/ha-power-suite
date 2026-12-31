@@ -60,6 +60,8 @@ Already paired a plug with Home Assistant? Use the [optional CLI or Codex skill]
 
 ![Three examples of the tray indicator](docs/assets/battery-tray.png)
 
+The [example dashboard](examples/dashboard/README.md) puts these cards together in four tabs, with YAML to copy and screenshots for PC and phone.
+
 All screenshots use sample readings. The public calculator and demos run in your browser without connecting to Home Assistant.
 
 ## Get started
