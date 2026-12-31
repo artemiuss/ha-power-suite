@@ -14,7 +14,7 @@ How long will the battery last, what should I turn off, and what is using power?
 | --- | --- |
 | <img src="screenshots/now-desktop.png" alt="Now tab on a PC: battery forecast, autonomy plan, power flow and plugs" width="620"> | <img src="screenshots/now-phone.png" alt="Now tab on a phone" width="190"> |
 
-The power flow card is hidden on narrow screens. When the grid fails, the forecast card shows the remaining time and when power is planned back:
+When the grid fails, the forecast card shows the remaining time and when power is planned back:
 
 <img src="screenshots/now-grid-off-desktop.png" alt="Now tab on a PC during an outage" width="820">
 
@@ -49,6 +49,7 @@ Which plugs are on, and which ones turn off when the grid fails?
 - Never add equipment that must not lose power, such as medical devices, alarms, a fridge, a freezer or your network.
 - In this example the fridge and the network have no outage rule, and their switches ask for confirmation.
 - Test each rule with **Check only** first, then with a load that is safe to interrupt.
+- Check what each plug does after it loses power itself. In a Shelly plug, set the power-on state to restore the last state. Otherwise a short drop can leave a fridge off.
 - Automatic restart after an outage is off by default. Turn it on only for equipment that is safe to start unattended.
 
 Runtime is an estimate and an outage schedule is not a guarantee.

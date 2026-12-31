@@ -29,6 +29,28 @@ views:
 
       - type: grid
         cards:
+          # Power flow.
+          - type: custom:power-flow-card-plus
+            entities:
+              battery:
+                entity: sensor.inverter_battery_power
+                state_of_charge: sensor.inverter_battery
+              grid:
+                entity: sensor.grid_power
+              solar:                                    # Remove without solar
+                entity: sensor.solar_power
+                display_zero_state: true
+              home:
+                entity: sensor.inverter_load_power
+                override_state: true
+            clickable_entities: true
+            display_zero_lines: true
+            use_new_flow_rate_model: true
+            w_decimals: 0
+            kw_decimals: 1
+            watt_threshold: 1000
+            max_expected_power: 2000
+
           # Battery autonomy from Grid Load Manager. List your loads in the order
           # you would turn them off. The card only advises. It switches nothing.
           # Keep the empty Markdown card at the end. It stays hidden.
@@ -150,31 +172,6 @@ views:
               - type: markdown
                 show_empty: false
                 content: "{{ '' }}"
-
-          # Power flow, only on wide screens.
-          - type: custom:power-flow-card-plus
-            entities:
-              battery:
-                entity: sensor.inverter_battery_power
-                state_of_charge: sensor.inverter_battery
-              grid:
-                entity: sensor.grid_power
-              solar:                                    # Remove without solar
-                entity: sensor.solar_power
-                display_zero_state: true
-              home:
-                entity: sensor.inverter_load_power
-                override_state: true
-            clickable_entities: true
-            display_zero_lines: true
-            use_new_flow_rate_model: true
-            w_decimals: 0
-            kw_decimals: 1
-            watt_threshold: 1000
-            max_expected_power: 2000
-            visibility:
-              - condition: screen
-                media_query: "(min-width: 1024px)"
 
       - type: grid
         cards:
