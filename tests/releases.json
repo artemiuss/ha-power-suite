@@ -1,11 +1,11 @@
 {
   "ha-battery-forecast": {
-    "version": "v0.19.0",
-    "sha256sums": "cd6b981cee88b0c4404e288c6e9aec362c2e3362f3325f32505c79f9489d65cf"
+    "version": "v0.19.1",
+    "sha256sums": "a048d49c1336ec0b720b76b4faf774cffe57ed0c846ca6eb2adbd6a1245460de"
   },
   "ha-plug-monitoring": {
-    "version": "v0.10.0",
-    "sha256sums": "803badaa79b44f3c3b44d15640cbcf6c66ae5dd073f4edd8252926ec29179bd2"
+    "version": "v0.10.1",
+    "sha256sums": "cfecbe6c8318ada97a21cb3b4fdb269d7d52b27ce0992d1234bd08d7972dfe79"
   },
   "ha-battery-tray": {
     "version": "v0.8.0",
