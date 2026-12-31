@@ -106,13 +106,10 @@ function renderGrid() {
     .filter(([, , id]) => byId(id).checked);
   const house = loads.reduce((sum, load) => sum + load[1], 300);
   const energy = usableWh(soc);
-  // The card truncates each time to whole minutes before comparing them.
-  const lasts = watts => Math.floor(60 * energy / watts) / 60;
   const plan = [];
 
   setText('grid-charge-value', soc + '%');
   setText('grid-house', house + ' W');
-  setText('grid-backup', duration(lasts(house)));
 
   if (!target) {
     setText('grid-deadline', 'No deadline');
@@ -143,11 +140,11 @@ function renderGrid() {
       for (const [name, watts] of loads) {
         if (saved >= excess) break;
         saved += watts;
-        plan.push([name, watts + ' W', '+' + duration(lasts(house - saved) - lasts(house))]);
+        plan.push([name, watts + ' W']);
       }
       setText('grid-status', 'Reduce by at least ' + excess + ' W');
       setText('grid-detail', saved >= excess
-        ? 'After these changes: ' + duration(lasts(house - saved)) + ' of backup.'
+        ? 'Turning off the loads below is enough.'
         : 'Still ' + (excess - saved) + ' W over budget with every listed load off.');
     }
   }

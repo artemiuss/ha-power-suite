@@ -50,14 +50,14 @@ async function checkDemos(page) {
   await fits(page);
 
   await openDemo(page, 'grid');
-  await text(page, {'grid-deadline':'08:00 tomorrow · 10 h 0 min to go','grid-budget':'888 W','grid-house':'1400 W','grid-backup':'6 h 20 min','grid-status':'Reduce by at least 512 W'});
-  assert.deepEqual(await rows('#grid-plan tbody tr'), ['Water heater|600 W|+4 h 46 min']);
+  await text(page, {'grid-deadline':'08:00 tomorrow · 10 h 0 min to go','grid-budget':'888 W','grid-house':'1400 W','grid-status':'Reduce by at least 512 W','grid-detail':'Turning off the loads below is enough.'});
+  assert.deepEqual(await rows('#grid-plan tbody tr'), ['Water heater|600 W']);
   await page.locator('#grid-charge').fill('30');
-  assert.deepEqual(await rows('#grid-plan tbody tr'), ['Water heater|600 W|+1 h 26 min','Workshop|300 W|+3 h 27 min','Office|200 W|+7 h 3 min']);
+  assert.deepEqual(await rows('#grid-plan tbody tr'), ['Water heater|600 W','Workshop|300 W','Office|200 W']);
   await text(page, {'grid-status':'Reduce by at least 1131 W','grid-detail':'Still 31 W over budget with every listed load off.'});
   await fits(page);
   await page.locator('#grid-charge').fill('10');
-  await text(page, {'grid-budget':'0 W','grid-backup':'0 h 0 min','grid-status':'0 W available'});
+  await text(page, {'grid-budget':'0 W','grid-status':'0 W available'});
   assert.equal(await page.locator('#grid-plan').isVisible(), false);
   await page.locator('#grid-charge').fill('13');
   await text(page, {'grid-status':'Below the 50 W estimate floor','grid-detail':'This target cannot be verified.'});
