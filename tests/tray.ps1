@@ -4,8 +4,8 @@ param([Parameter(Mandatory=$true)][string]$ReleaseDir,
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Security,System.Net.Http,System.Windows.Forms
 $exe = Join-Path $ReleaseDir 'BatteryTray.exe'
-if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne 'f1165cdacfde6dce0041f556612bbf037151f42fe17dccee54856e4f4f95d2c8') {
-    throw 'Unexpected BatteryTray v0.8.0 binary'
+if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne 'd05fd8c07dd098b01b0e210d62162100c65817f2ca0fef138f2318eeec436685') {
+    throw 'Unexpected BatteryTray v0.8.3 binary'
 }
 New-Item -Path $WorkDir -ItemType Directory | Out-Null
 $assembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
