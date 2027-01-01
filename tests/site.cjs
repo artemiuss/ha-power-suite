@@ -152,6 +152,33 @@ async function checkLinks(page) {
   await page.waitForFunction(() => !document.getElementById('demo-updates').hidden);
 }
 
+// The address must reopen the tab on screen without extra history entries or scrolling.
+async function checkAddress(page) {
+  const state = () => page.evaluate(() => ({hash: location.hash, length: history.length, top: scrollY}));
+  const reopen = async name => {
+    await page.goto('about:blank');
+    await page.goto(base + 'index.html#demo-' + name);
+  };
+  await reopen('grid');
+  await page.locator('#tab-updates').scrollIntoViewIfNeeded();
+  const before = await state();
+  await page.locator('#tab-tray').click();
+  // A shorter panel can end the page above the old position.
+  const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  assert.deepEqual(await state(), {...before, hash: '#demo-tray', top: Math.min(before.top, end)});
+  await page.reload();
+  assert.equal(await page.locator('#demo-tray').isVisible(), true);
+
+  await reopen('grid');
+  await page.locator('#tab-grid').focus();
+  const {length} = await state();
+  for (const [key, name] of [['ArrowRight','updates'],['End','tray'],['ArrowRight','plug'],['ArrowLeft','tray'],['Home','plug']]) {
+    await page.keyboard.press(key);
+    const now = await state();
+    assert.deepEqual([now.hash, now.length], ['#demo-' + name, length], key);
+  }
+}
+
 // Browsers can restore controls after the script has already rendered.
 async function checkRestored(page) {
   await page.goto(base + 'index.html');
@@ -201,6 +228,7 @@ async function checkRestored(page) {
     for (const width of [390,1280]) {
       await page.setViewportSize({width,height:800});
       await checkLinks(page);
+      await checkAddress(page);
     }
     await checkRestored(page);
     const plain = await browser.newPage({javaScriptEnabled:false});
