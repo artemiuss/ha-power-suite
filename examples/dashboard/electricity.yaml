@@ -118,8 +118,8 @@ views:
                           **0 W available** · Battery at or below reserve. No backup time above reserve.
                         {%- else -%}
                           {%- set energy = capacity_wh * (soc - cutoff) / 100 / losses -%}
-                          {%- set budget = (energy * 3600 / seconds) | int -%}
-                          {%- set gap = (watts - budget) | round(0, 'ceil') | int -%}
+                          {%- set budget = (energy * 3600 / seconds) | round(6) | int -%}
+                          {%- set gap = (watts - budget) | round(3) | round(0, 'ceil') | int -%}
                           **{{ clock[:5] }} {{ 'tomorrow' if tomorrow else 'today' }}** · {{ duration((seconds / 60) | int) }} to go
 
                       Stay under **{{ budget }} W** on average. {{ 'Average now' if average else 'Now' }} {{ '%g' | format(watts | round(1)) }} W.
@@ -146,12 +146,12 @@ views:
                             {%- endfor -%}
                             **Reduce by at least {{ gap }} W**
 
-                      {% if plan.total > live or house in meters or meters | unique | list | count != meters | count
+                      {% if (plan.total - live) | round(3) > 0 or house in meters or meters | unique | list | count != meters | count
                                   or switches | unique | list | count != switches | count -%}
                               Check for duplicate meters, overlapping loads or inconsistent readings.
                             {%- else -%}
                               {%- set plan.total = 0 -%}
-                              {%- for name, reading in plan.active if watts - plan.total > budget -%}
+                              {%- for name, reading in plan.active if (watts - plan.total - budget) | round(3) > 0 -%}
                                 {%- set plan.total = plan.total + reading -%}
                                 {%- set plan.rows = plan.rows + [loop.index ~ '. ' ~ name ~ ' · ' ~ ('%g' | format(reading | round(1))) ~ ' W'] -%}
                               {%- endfor -%}
@@ -161,8 +161,8 @@ views:
                       {{ plan.rows | join('\n') }}
 
                       {% endif -%}
-                              {%- if watts - plan.total > budget -%}
-                                Still need to save {{ (watts - plan.total - budget) | round(0, 'ceil') | int }} W.
+                              {%- if (watts - plan.total - budget) | round(3) > 0 -%}
+                                Still need to save {{ (watts - plan.total - budget) | round(3) | round(0, 'ceil') | int }} W.
                               {%- endif -%}
                       {%- if plan.skipped %} Skipped {{ plan.skipped }} unverified load(s).{% endif -%}
                             {%- endif -%}
