@@ -177,6 +177,9 @@ async function checkRestored(page) {
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('article').count(), 6);
       assert.equal(await page.locator('.links a').count(), 12);
+      const rules = await page.locator('#grid-load-manager .description > p').innerText();
+      assert.match(rules, /a load with the default low priority switches off as soon as the grid fails/);
+      assert.match(rules, /Automatic restart and the one-shot switch-off each need separate permission/);
       assert.equal(await page.locator('#runtime').innerText(), '12 h 20 min');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.evaluate(() => Promise.all([...document.images].map(img => {img.loading = 'eager'; return img.decode();})));
