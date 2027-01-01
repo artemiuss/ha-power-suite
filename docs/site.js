@@ -264,14 +264,19 @@ function selectTab(selected) {
     byId(tab.getAttribute('aria-controls')).hidden = !active;
   }
 }
+// Keep the address shareable without scrolling or adding a history entry.
+function openTab(tab) {
+  selectTab(tab);
+  history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+}
 tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('click', () => openTab(tab));
   tab.addEventListener('keydown', event => {
     const next = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1}[event.key];
     if (next === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     const target = tabs[(next + tabs.length) % tabs.length];
-    selectTab(target);
+    openTab(target);
     target.focus();
   });
 });
